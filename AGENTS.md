@@ -36,3 +36,5 @@
 - 每次升级 DSH 后跑一轮行为验证；上游原生实现持久化即按
   RETIREMENT 规则退役（删本地装机，仓库留档）。
 - **勿与 rzcdz/dsh-sidebar-pins-persist 同装**（双镜像两键，无害无意义）。
+- **发版（OIDC，无 token）**：bump `package.json` 版本 → 提交 → `git tag vX.Y.Z && git push origin vX.Y.Z`。`.github/workflows/publish.yml` 在 tag 上先校验 tag 与版本一致，再跑 `npm test`，最后 `npm publish --provenance`。信任关系以 `npm trust list @iasiv5/dsh-sidebar-pins` 复核（id `84c1575b-4529-46ce-84a9-a1edfb81363d`，绑定 `publish.yml`）。
+- 在 main 上手动 `workflow_dispatch` 会因当前版本已发布而报 `You cannot publish over the previously published versions`；这是 OIDC 鉴权通过的证据，不是故障，不要为此改版本号。
