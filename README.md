@@ -1,10 +1,10 @@
-# 侧栏固定记忆（dsh-sidebar-pins）
+# 侧栏插件固定记忆（dsh-sidebar-pins）
 
 [![npm](https://img.shields.io/npm/v/@iasiv5/dsh-sidebar-pins?label=npm)](https://www.npmjs.com/package/@iasiv5/dsh-sidebar-pins)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20verified-2563eb)
 
-[English summary](#english-summary) · 中文
+[English summary](#english-summary) · 中文 · [GitHub](https://github.com/iasiv5/dsh-sidebar-pins)
 
 在 DSH Web 侧栏里取消固定的插件面板，**刷新页面后依然保持隐藏**。
 

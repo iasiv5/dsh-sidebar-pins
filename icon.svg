@@ -1,5 +1,5 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="dsh-sidebar-pins">
-  <!-- dsh-sidebar-pins 侧栏固定记忆：一块竖分隔的侧栏面板（蓝）+ 一枚斜插在内容区、
+  <!-- dsh-sidebar-pins 侧栏插件固定记忆：一块竖分隔的侧栏面板（蓝）+ 一枚斜插在内容区、
        针尖抵住侧栏边缘的图钉（青）= 固定关系被记住、刷新后仍然生效 -->
   <rect x="5.5" y="7" width="25" height="22" rx="4.5" stroke="url(#spb)" stroke-width="2.8"/>
   <path d="M12.5 7V29" stroke="url(#spb)" stroke-width="2.8" stroke-linecap="round"/>
