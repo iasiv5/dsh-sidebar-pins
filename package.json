@@ -1,0 +1,50 @@
+{
+  "name": "@iasiv5/dsh-sidebar-pins",
+  "version": "0.1.0",
+  "description": "Persist DSH web sidebar panel unpin choices across page reloads",
+  "license": "MIT",
+  "author": "iasi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iasiv5/dsh-sidebar-pins.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "sidebar",
+    "pins"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
