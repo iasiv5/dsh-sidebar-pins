@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "侧栏固定记忆（@iasiv5/dsh-sidebar-pins）",
+    "description": "记住侧栏中取消固定的插件面板，刷新页面后保持隐藏；「更多」菜单重新固定照常可用。"
+  }
+}

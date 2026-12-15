@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar pins (@iasiv5/dsh-sidebar-pins)",
+    "description": "Keeps sidebar panels you unpinned hidden after a page reload; re-pinning from More still works."
+  }
+}

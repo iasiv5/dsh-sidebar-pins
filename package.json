@@ -1,7 +1,7 @@
 {
   "name": "@iasiv5/dsh-sidebar-pins",
   "version": "0.2.0",
-  "description": "Persist DSH web sidebar panel unpin choices across page reloads",
+  "description": "记住侧栏中取消固定的插件面板，刷新页面后保持隐藏；「更多」菜单重新固定照常可用。",
   "license": "MIT",
   "author": "iasi",
   "repository": {
@@ -15,18 +15,21 @@
     "pins"
   ],
   "type": "module",
+  "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
-    "./client": "./client.js"
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
   },
   "files": [
     "index.js",
     "client.js",
     "cordis.patch.yml",
-    "docs",
+    "locale",
     "icon.svg",
     "README.md",
-    "README.zh.md",
     "LICENSE"
   ],
   "engines": {

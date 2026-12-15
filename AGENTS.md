@@ -24,7 +24,7 @@
 
 ## 测试与验证
 
-- `npm test`（node --test，无 DOM 双打测试，14 条全绿才许动版本号）。
+- `npm test`（node --test，无 DOM 双打测试，19 条全绿才许动版本号；其中 `tests/package-shape.test.mjs` 守 DSH 列表展示契约：顶层 `icon` / `./icon` / `./locale/*.json` 导出、zh/en 键对齐、icon 为 36px 无底板自包含 SVG）。
 - `bash check-seams.sh`（062 五条缝守卫：facade 引用/上游无 localStorage/immediately/createSnapshotStore/dist-tag；升级 DSH 后必跑）。
 - 升级 DSH 后的验证：`× 一个插件行 → F5 → 不回来；「更多」里固定 → F5 → 不出现`；
   配 062 升级清单五条。
