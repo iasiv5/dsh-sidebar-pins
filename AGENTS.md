@@ -25,6 +25,7 @@
 ## 测试与验证
 
 - `npm test`（node --test，无 DOM 双打测试，14 条全绿才许动版本号）。
+- `bash check-seams.sh`（062 五条缝守卫：facade 引用/上游无 localStorage/immediately/createSnapshotStore/dist-tag；升级 DSH 后必跑）。
 - 升级 DSH 后的验证：`× 一个插件行 → F5 → 不回来；「更多」里固定 → F5 → 不出现`；
   配 062 升级清单五条。
 - 隔离宿主 e2e 探针：`.dsh-research/tmp-sidebar-pins-e2e/probe.cjs`（049 配方）。
