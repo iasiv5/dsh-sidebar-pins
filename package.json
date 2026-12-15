@@ -1,6 +1,6 @@
 {
   "name": "@iasiv5/dsh-sidebar-pins",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Persist DSH web sidebar panel unpin choices across page reloads",
   "license": "MIT",
   "author": "iasi",
@@ -44,7 +44,10 @@
     },
     "client": {
       "platform": "web",
-      "immediately": true
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
     }
   }
 }

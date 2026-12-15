@@ -8,12 +8,23 @@ localStorage，侧栏启动时回放；重新固定照常从「更多」菜单�
 - 点插件行的图钉（取消固定）→ 该面板从侧栏列表消失，**刷新后不再回来**。
 - 「更多」菜单 → 已隐藏面板点「固定」→ 回到侧栏，**刷新后也不再出现**。
 - 「全局面板」固定行（插件区标题本体）官方设计内不可取消固定，本插件不改变。
-- 状态存于浏览器 localStorage 键 `dsh-sidebar-pins:unpinned`；清理浏览器
-  站点数据即重置。卸载插件同样立即回到官方行为（列表仍在内存里丢）。
+- 状态存于浏览器 localStorage 规范键 `dsh-sidebar-pins:unpinned`；首次水合
+  会自动迁移 rzcdz/dsh-sidebar-pins-persist 的旧键
+  `dsh.sidebar.panel-pins.unpinned.v1`。清理浏览器站点数据即重置；卸载
+  插件立即回到官方行为。
+
+## 双策略（v0.2.0）
+
+- **槽位面策略**：监听公开 `sidebar` 槽位注册表，经条目 `inject()` 注入面
+  调官方 `setPinned` 回放 + 订阅镜像（思路来自 rzcdz 1.1.0，其 1.1.0 已在
+  rc.2 实证可行）。
+- **加载器缝策略**：stage-one 脚本包 facade.load，经 require 私像在 pins
+  store 创建时水合（0.1.0 机制）。
+- 任一条缝单独即可工作；**勿与 rzcdz 原版同装**（无害但无意义）。
 
 ## 边界
 
-- 仅 web client 实测（0.3.0-rc.2）；Desktop 同栈未测。
-- 依赖 DSH client 模块加载器内部缝（immediately 层 + facade.load +
-  require 私像）。上游改动即静默失效：页面无恙，只是不再记忆。
+- 仅 web client 实测（0.3.0-rc.2，隔离宿主 e2e 四判据）；Desktop 同栈未测。
+- 上游改动任一条缝即该缝失效（另一条兜底）；两条全失效则静默退回官方行为，
+  页面无恙。
 - 若上游原生实现持久化，本插件应退役（见仓 AGENTS.md）。

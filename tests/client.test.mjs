@@ -239,3 +239,129 @@ test('alt specifier ./client resolves to the same view', () => {
   const result = materialize(findRegistration(facade, TARGET_ID), storeModule);
   assert.deepEqual(result.pins.getSnapshot().unpinned, ['a'], 'alt specifier still gets the pins view');
 });
+
+// ---------------------------------------------------------------------------
+// Strategy A — public slot face (rzcdz-style), plus dual-strategy convergence.
+// ---------------------------------------------------------------------------
+
+const LEGACY_KEY = 'dsh.sidebar.panel-pins.unpinned.v1';
+
+/** A pins double that records subscribers and notifies on set (real store semantics). */
+function makeObservablePins(initial) {
+  const store = makeStoreDouble(initial);
+  store.listeners = [];
+  const baseSet = store.set;
+  store.set = function (partial) {
+    baseSet.call(this, partial);
+    for (const listener of [...store.listeners]) listener();
+  };
+  store.subscribe = (listener) => { store.listeners.push(listener); return () => {}; };
+  return store;
+}
+
+/** A client-context double: runs effects immediately, serves a slot registry.
+ * `entryPins` is modeled as the sidebar's ObservableSnapshot WRAPPER: its
+ * getSnapshot() returns the unpinned-id array directly (panel-pins.ts). */
+function makeClientContext({ getEntries, pins }) {
+  const entryPins = {
+    getSnapshot: () => pins.getSnapshot().unpinned,
+    subscribe: pins.subscribe,
+  };
+  const face = {
+    setPinned: (id, pinned) => {
+      const current = pins.getSnapshot().unpinned;
+      if (pinned !== current.includes(id)) return;
+      pins.set({ unpinned: pinned ? current.filter((entry) => entry !== id) : [...current, id] });
+    },
+    hooks: { entryPins },
+  };
+  return {
+    slots: {
+      entriesOfSlot: (slot) => (slot === 'sidebar' ? getEntries() : []),
+      subscribe: (slot, listener) => {
+        listener(); // a registration change triggers reconcile
+        return () => {};
+      },
+    },
+    effect: (fn) => { fn(); return () => {}; },
+    _face: face,
+  };
+}
+
+function applyPlugin(facade, ctx) {
+  const registration = findRegistration(facade, OUR_ID);
+  assert.ok(registration, 'our plugin registered');
+  const exports = registration.factory((spec) => { throw new Error(`unexpected require ${spec}`); });
+  assert.equal(typeof exports.apply, 'function');
+  exports.apply(ctx);
+}
+
+test('strategy A: binds the slot face, replays saved ids, mirrors changes', () => {
+  const storage = makeStorage({ [STORAGE_KEY]: '["a","b"]' });
+  const facade = boot({ facade: makeQueueFacade(), storage });
+  const pins = makeObservablePins({ unpinned: [] });
+  const holder = {};
+  const ctx = makeClientContext({ getEntries: () => holder.entries ?? [], pins });
+  holder.entries = [{ inject: () => ctx._face }];
+  applyPlugin(facade, ctx);
+
+  assert.deepEqual(pins.getSnapshot().unpinned, ['a', 'b'], 'replayed through official setPinned');
+  assert.equal(storage.getItem(STORAGE_KEY), '["a","b"]', 'initial mirror written');
+  pins.set({ unpinned: ['b'] });
+  assert.equal(storage.getItem(STORAGE_KEY), '["b"]', 'later changes mirrored');
+  assert.equal(pins.listeners.length, 1, 'subscribed exactly once');
+});
+
+test('strategy A: absent or unusable slot face is a silent no-op', () => {
+  const facade = boot({ facade: makeQueueFacade() });
+  const pins = makeObservablePins({ unpinned: [] });
+  for (const entries of [[], [{ inject: 'not-a-function' }], [{ inject: () => undefined }]]) {
+    const ctx = makeClientContext({ getEntries: () => entries, pins });
+    assert.doesNotThrow(() => applyPlugin(facade, ctx));
+  }
+  assert.equal(pins.listeners.length, 0, 'nothing bound');
+});
+
+test('legacy key migrates into the canonical key on hydration', () => {
+  const storeModule = makeFrozenStoreModule();
+  const storage = makeStorage({ [LEGACY_KEY]: '["old-1","old-2"]' });
+  const facade = boot({ facade: makeQueueFacade(), storage });
+  facade.load({ id: TARGET_ID, factory: sidebarLikeFactory });
+  const sidebar = materialize(findRegistration(facade, TARGET_ID), storeModule);
+  assert.deepEqual(sidebar.pinsStore.getSnapshot().unpinned, ['old-1', 'old-2'], 'hydrated from legacy key');
+  assert.equal(storage.getItem(STORAGE_KEY), '["old-1","old-2"]', 'canonical key written by hydration');
+});
+
+test('dual strategy: A replay after B hydration is an idempotent no-op', () => {
+  const storeModule = makeFrozenStoreModule();
+  const storage = makeStorage({ [STORAGE_KEY]: '["schedules"]' });
+  const facade = boot({ facade: makeQueueFacade(), storage });
+
+  // Strategy B: materialize the sidebar bundle — pins store hydrated from storage.
+  facade.load({ id: TARGET_ID, factory: sidebarLikeFactory });
+  const sidebar = materialize(findRegistration(facade, TARGET_ID), storeModule);
+  assert.deepEqual(sidebar.pinsStore.getSnapshot().unpinned, ['schedules']);
+
+  // Strategy A: a slot face over the SAME (hijacked) store instance, like the
+  // real sidebar's injectProps closure. Replay must not fight the hydration.
+  const pins = sidebar.pinsStore;
+  const entryPins = { getSnapshot: () => pins.getSnapshot().unpinned, subscribe: pins.subscribe };
+  const face = {
+    setPinned: (id, pinned) => {
+      const current = pins.getSnapshot().unpinned;
+      if (pinned !== current.includes(id)) return;
+      pins.set({ unpinned: pinned ? current.filter((entry) => entry !== id) : [...current, id] });
+    },
+    hooks: { entryPins },
+  };
+  const ctx = makeClientContext({ entries: [{ inject: () => face }], pins });
+  applyPlugin(facade, ctx);
+
+  assert.deepEqual(pins.getSnapshot().unpinned, ['schedules'], 'no duplicate or lost ids');
+  assert.equal(storage.getItem(STORAGE_KEY), '["schedules"]');
+
+  // One user unpin through the face keeps storage converged.
+  face.setPinned('schedules', true);
+  assert.deepEqual(pins.getSnapshot().unpinned, [], 're-pin flows through the official guard');
+  assert.equal(storage.getItem(STORAGE_KEY), '[]');
+});
