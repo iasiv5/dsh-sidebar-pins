@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@iasiv5/dsh-sidebar-pins?label=npm)](https://www.npmjs.com/package/@iasiv5/dsh-sidebar-pins)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20verified-2563eb)
+![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2_%7C_0.3.0--rc.3_verified-2563eb)
 
 [English summary](#english-summary) · 中文 · [GitHub](https://github.com/iasiv5/dsh-sidebar-pins)
 
@@ -23,7 +23,7 @@ DSH 官方的侧栏把「取消固定」只保存在内存中（官方源码注�
 
 | 项目 | 要求或声明 |
 |---|---|
-| DSH | `>=0.3.0-rc.1`（包元数据声明的最低版本）；`0.3.0-rc.2` 已在隔离的 Web 宿主与生产 Web 实例上实测 |
+| DSH | `>=0.3.0-rc.1`（包元数据声明的最低版本）；`0.3.0-rc.2` 已在隔离的 Web 宿主与生产 Web 实例上实测；`0.3.0-rc.3` 已在隔离的 Web 宿主上通过同一套四项行为验证（facade 标记在位、取消固定写入、刷新后保持隐藏、清除存储后恢复） |
 | 客户端平台 | `web`。Desktop 尚未实测 |
 | Node.js | `>=20`（仅安装与测试需要；运行时无依赖） |
 
@@ -68,4 +68,4 @@ Sidebar pins keeps DSH Web sidebar panels you unpinned hidden after a page reloa
 
 It uses two independent strategies that share one storage key: a replay through the public sidebar slot registry, and hydration of the pin store at creation time. If one breaks after a DSH upgrade, the other can still work alone; if both break, the plugin does nothing and DSH behaves as usual. Data stays in the browser: no network requests, no session content, no credentials.
 
-Install for a DSH Web profile with `dsh plugin --profile web add @iasiv5/dsh-sidebar-pins`, then follow the DSH plugin manager's prompts. It requires DSH `>=0.3.0-rc.1`, has been verified on `0.3.0-rc.2` (Web only; Desktop is untested), and needs no Node.js at runtime. Do not install it together with `@rzcdz/dsh-sidebar-pins-persist`. The Plugins entry cannot be unpinned by design, and because both strategies depend on DSH client internals, recheck the plugin after each DSH upgrade.
+Install for a DSH Web profile with `dsh plugin --profile web add @iasiv5/dsh-sidebar-pins`, then follow the DSH plugin manager's prompts. It requires DSH `>=0.3.0-rc.1`, has been verified on `0.3.0-rc.2` (isolated Web host and the production Web instance) and on `0.3.0-rc.3` (isolated Web host, same four-step behaviour check: facade mark present, unpin writes storage, hidden state survives reload, clearing storage restores the row); Web only, Desktop is untested, and needs no Node.js at runtime. Do not install it together with `@rzcdz/dsh-sidebar-pins-persist`. The Plugins entry cannot be unpinned by design, and because both strategies depend on DSH client internals, recheck the plugin after each DSH upgrade.

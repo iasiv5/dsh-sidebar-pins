@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-16)
+
+- DSH `0.3.0-rc.3` 实测收录：`check-seams.sh` 五条全绿（侧栏 bundle 仍走 facade、上游未原生持久化、`immediately` 机制在位、pins store 形状未变、`next` dist-tag 对齐），隔离 Web 宿主（049 runbook）上四项行为验证全过——facade 标记在位、取消固定写入 `["schedules"]`、刷新后仍隐藏、清除存储后恢复。徽章与 README 实测句同步为 `0.3.0-rc.2 | 0.3.0-rc.3`；运行时代码无改动。
+- 仅 Web 实测；Desktop 仍未验证。
+
 ## 0.2.1 (2026-12-15)
 
 - 家族样式：36×36 系列图标（蓝青渐变，无底板）、`locale/zh.json` 与 `en.json`（中文标题与描述）、`package.json` 顶层 `icon` 与 `./icon` / `./locale/*.json` 导出。
