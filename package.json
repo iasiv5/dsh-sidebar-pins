@@ -1,6 +1,6 @@
 {
   "name": "@iasiv5/dsh-sidebar-pins",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "记住侧栏中取消固定的插件面板，刷新页面后保持隐藏；「更多」菜单重新固定照常可用。",
   "license": "MIT",
   "author": "iasi",
